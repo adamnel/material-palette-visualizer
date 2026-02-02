@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Material Design 2 Color System Testbed</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Panel: Component Showcase -->
+    <div class="left-panel" id="componentShowcase">
+      <header class="panel-header">
+        <h1>Component Showcase</h1>
+        <div class="theme-mode-toggle">
+          <md-segmented-button-set id="themeModeToggle">
+            <md-outlined-segmented-button data-mode="light" selected>
+              <md-icon slot="icon">light_mode</md-icon>
+              Light
+            </md-outlined-segmented-button>
+            <md-outlined-segmented-button data-mode="dark">
+              <md-icon slot="icon">dark_mode</md-icon>
+              Dark
+            </md-outlined-segmented-button>
+          </md-segmented-button-set>
+        </div>
+      </header>
+      <div class="showcase-content" id="showcaseContent">
+        <!-- Component showcase will be rendered here -->
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="panel-divider" id="panelDivider">
+      <div class="divider-handle"></div>
+    </div>
+
+    <!-- Right Panel: Color System Editor -->
+    <div class="right-panel" id="colorEditor">
+      <header class="panel-header">
+        <h1>Color System Editor</h1>
+      </header>
+      <div class="editor-content">
+        <!-- Section 1: Palette Manager -->
+        <section class="editor-section" id="paletteManagerSection">
+          <div class="section-header">
+            <h2>Palette Manager</h2>
+            <md-filled-button id="addPaletteBtn">
+              <md-icon slot="icon">add</md-icon>
+              Add New Palette
+            </md-filled-button>
+          </div>
+          <div class="palette-list" id="paletteList">
+            <!-- Palettes will be rendered here -->
+          </div>
+        </section>
+
+        <!-- Section 2: Semantic Color Mapping -->
+        <section class="editor-section" id="semanticMappingSection">
+          <div class="section-header">
+            <h2>Semantic Color Mapping</h2>
+            <div class="mapping-mode-toggle">
+              <md-outlined-segmented-button-set id="mappingModeToggle">
+                <md-outlined-segmented-button data-mode="light" selected>Light</md-outlined-segmented-button>
+                <md-outlined-segmented-button data-mode="dark">Dark</md-outlined-segmented-button>
+              </md-outlined-segmented-button-set>
+            </div>
+          </div>
+          <div class="semantic-mapping-list" id="semanticMappingList">
+            <!-- Semantic mappings will be rendered here -->
+          </div>
+        </section>
+
+        <!-- Section 3: Export Options -->
+        <section class="editor-section" id="exportSection">
+          <div class="section-header">
+            <h2>Export Options</h2>
+          </div>
+          <div class="export-buttons">
+            <md-outlined-button id="exportPalettesLight">
+              <md-icon slot="icon">download</md-icon>
+              Export Palettes (Light) JSON
+            </md-outlined-button>
+            <md-outlined-button id="exportPalettesDark">
+              <md-icon slot="icon">download</md-icon>
+              Export Palettes (Dark) JSON
+            </md-outlined-button>
+            <md-outlined-button id="exportSemanticLight">
+              <md-icon slot="icon">download</md-icon>
+              Export Semantic Colors (Light) JSON
+            </md-outlined-button>
+            <md-outlined-button id="exportSemanticDark">
+              <md-icon slot="icon">download</md-icon>
+              Export Semantic Colors (Dark) JSON
+            </md-outlined-button>
+            <md-filled-button id="exportCompleteTheme">
+              <md-icon slot="icon">download</md-icon>
+              Export Complete Theme JSON
+            </md-filled-button>
+            <md-filled-tonal-button id="exportCSS">
+              <md-icon slot="icon">code</md-icon>
+              Export CSS Custom Properties
+            </md-filled-tonal-button>
+          </div>
+        </section>
+
+        <!-- Section 4: Preset Themes -->
+        <section class="editor-section" id="presetsSection">
+          <div class="section-header">
+            <h2>Preset Themes</h2>
+          </div>
+          <div class="preset-buttons">
+            <md-outlined-button data-preset="material-baseline">Material Baseline</md-outlined-button>
+            <md-outlined-button data-preset="ocean-blue">Ocean Blue</md-outlined-button>
+            <md-outlined-button data-preset="forest-green">Forest Green</md-outlined-button>
+            <md-outlined-button data-preset="sunset-orange">Sunset Orange</md-outlined-button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Add Palette Dialog -->
+  <md-dialog id="addPaletteDialog">
+    <div slot="headline">Add New Palette</div>
+    <form slot="content" id="addPaletteForm" method="dialog">
+      <div class="dialog-field">
+        <md-outlined-text-field
+          id="newPaletteName"
+          label="Palette Name (kebab-case)"
+          placeholder="e.g., ocean-blue"
+          required
+        ></md-outlined-text-field>
+      </div>
+      <div class="dialog-field">
+        <label for="newPaletteColor">Base Color</label>
+        <div class="color-input-group">
+          <input type="color" id="newPaletteColorPicker" value="#6750A4">
+          <md-outlined-text-field
+            id="newPaletteColor"
+            label="Hex Value"
+            value="#6750A4"
+            required
+          ></md-outlined-text-field>
+        </div>
+      </div>
+    </form>
+    <div slot="actions">
+      <md-text-button form="addPaletteForm" value="cancel">Cancel</md-text-button>
+      <md-filled-button form="addPaletteForm" value="create" id="createPaletteBtn">Create</md-filled-button>
+    </div>
+  </md-dialog>
+
+  <!-- Delete Confirmation Dialog -->
+  <md-dialog id="deleteConfirmDialog">
+    <div slot="headline">Delete Palette</div>
+    <div slot="content" id="deleteConfirmContent">
+      Are you sure you want to delete this palette?
+    </div>
+    <div slot="actions">
+      <md-text-button value="cancel">Cancel</md-text-button>
+      <md-filled-button value="delete" id="confirmDeleteBtn" class="delete-btn">Delete</md-filled-button>
+    </div>
+  </md-dialog>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
