@@ -43,8 +43,10 @@
   --font-family: 'Roboto', sans-serif;
 }
 
-/* Reset */
-*, *::before, *::after {
+/* Reset - but exclude Material Web web components (md-* elements) */
+*:not(:is(md-filled-button, md-outlined-button, md-text-button, md-elevated-button, md-filled-tonal-button, md-fab, md-icon-button, md-filled-icon-button, md-filled-tonal-icon-button, md-outlined-icon-button, md-assist-chip, md-filter-chip, md-input-chip, md-suggestion-chip, md-icon, md-ripple, md-elevation, md-focus-ring)),
+*:not(:is(md-filled-button, md-outlined-button, md-text-button, md-elevated-button, md-filled-tonal-button, md-fab, md-icon-button, md-filled-icon-button, md-filled-tonal-icon-button, md-outlined-icon-button, md-assist-chip, md-filter-chip, md-input-chip, md-suggestion-chip, md-icon, md-ripple, md-elevation, md-focus-ring))::before,
+*:not(:is(md-filled-button, md-outlined-button, md-text-button, md-elevated-button, md-filled-tonal-button, md-fab, md-icon-button, md-filled-icon-button, md-filled-tonal-icon-button, md-outlined-icon-button, md-assist-chip, md-filter-chip, md-input-chip, md-suggestion-chip, md-icon, md-ripple, md-elevation, md-focus-ring))::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -76,6 +78,435 @@ md-icon {
   word-wrap: normal;
   direction: ltr;
 }
+
+/* Material Web Component Tokens */
+/* These tokens configure Material Web components to use our theme */
+
+/* Button Tokens */
+md-filled-button {
+  --md-filled-button-container-color: var(--md-sys-color-primary);
+  --md-filled-button-label-text-color: var(--md-sys-color-on-primary);
+  --md-filled-button-hover-label-text-color: var(--md-sys-color-on-primary);
+  --md-filled-button-focus-label-text-color: var(--md-sys-color-on-primary);
+  --md-filled-button-pressed-label-text-color: var(--md-sys-color-on-primary);
+  --md-filled-button-icon-color: var(--md-sys-color-on-primary);
+  --md-filled-button-hover-icon-color: var(--md-sys-color-on-primary);
+  --md-filled-button-focus-icon-color: var(--md-sys-color-on-primary);
+  --md-filled-button-pressed-icon-color: var(--md-sys-color-on-primary);
+  --md-filled-button-container-height: 40px;
+  --md-filled-button-leading-space: 24px;
+  --md-filled-button-trailing-space: 24px;
+  --md-filled-button-with-leading-icon-leading-space: 16px;
+  --md-filled-button-with-leading-icon-trailing-space: 24px;
+  --md-filled-button-with-trailing-icon-leading-space: 24px;
+  --md-filled-button-with-trailing-icon-trailing-space: 16px;
+  --md-filled-button-icon-label-space: 8px;
+}
+
+md-outlined-button {
+  --md-outlined-button-outline-color: var(--md-sys-color-outline);
+  --md-outlined-button-label-text-color: var(--md-sys-color-primary);
+  --md-outlined-button-hover-label-text-color: var(--md-sys-color-primary);
+  --md-outlined-button-focus-label-text-color: var(--md-sys-color-primary);
+  --md-outlined-button-pressed-label-text-color: var(--md-sys-color-primary);
+  --md-outlined-button-icon-color: var(--md-sys-color-primary);
+  --md-outlined-button-hover-icon-color: var(--md-sys-color-primary);
+  --md-outlined-button-focus-icon-color: var(--md-sys-color-primary);
+  --md-outlined-button-pressed-icon-color: var(--md-sys-color-primary);
+  --md-outlined-button-hover-state-layer-color: var(--md-sys-color-primary);
+  --md-outlined-button-pressed-state-layer-color: var(--md-sys-color-primary);
+  --md-outlined-button-leading-space: 24px;
+  --md-outlined-button-trailing-space: 24px;
+  --md-outlined-button-with-leading-icon-leading-space: 16px;
+  --md-outlined-button-with-leading-icon-trailing-space: 24px;
+  --md-outlined-button-with-trailing-icon-leading-space: 24px;
+  --md-outlined-button-with-trailing-icon-trailing-space: 16px;
+  --md-outlined-button-icon-label-space: 8px;
+}
+
+md-text-button {
+  --md-text-button-label-text-color: var(--md-sys-color-primary);
+  --md-text-button-hover-label-text-color: var(--md-sys-color-primary);
+  --md-text-button-focus-label-text-color: var(--md-sys-color-primary);
+  --md-text-button-pressed-label-text-color: var(--md-sys-color-primary);
+  --md-text-button-icon-color: var(--md-sys-color-primary);
+  --md-text-button-hover-icon-color: var(--md-sys-color-primary);
+  --md-text-button-focus-icon-color: var(--md-sys-color-primary);
+  --md-text-button-pressed-icon-color: var(--md-sys-color-primary);
+  --md-text-button-hover-state-layer-color: var(--md-sys-color-primary);
+  --md-text-button-pressed-state-layer-color: var(--md-sys-color-primary);
+  --md-text-button-leading-space: 12px;
+  --md-text-button-trailing-space: 12px;
+  --md-text-button-with-leading-icon-leading-space: 12px;
+  --md-text-button-with-leading-icon-trailing-space: 16px;
+  --md-text-button-with-trailing-icon-leading-space: 16px;
+  --md-text-button-with-trailing-icon-trailing-space: 12px;
+  --md-text-button-icon-label-space: 8px;
+}
+
+md-elevated-button {
+  --md-elevated-button-container-color: var(--md-sys-color-surface);
+  --md-elevated-button-label-text-color: var(--md-sys-color-primary);
+  --md-elevated-button-hover-label-text-color: var(--md-sys-color-primary);
+  --md-elevated-button-focus-label-text-color: var(--md-sys-color-primary);
+  --md-elevated-button-pressed-label-text-color: var(--md-sys-color-primary);
+  --md-elevated-button-icon-color: var(--md-sys-color-primary);
+  --md-elevated-button-hover-icon-color: var(--md-sys-color-primary);
+  --md-elevated-button-focus-icon-color: var(--md-sys-color-primary);
+  --md-elevated-button-pressed-icon-color: var(--md-sys-color-primary);
+  --md-elevated-button-container-elevation: 1;
+  --md-elevated-button-hover-container-elevation: 2;
+  --md-elevated-button-focus-container-elevation: 1;
+  --md-elevated-button-pressed-container-elevation: 1;
+  --md-elevated-button-leading-space: 24px;
+  --md-elevated-button-trailing-space: 24px;
+  --md-elevated-button-with-leading-icon-leading-space: 16px;
+  --md-elevated-button-with-leading-icon-trailing-space: 24px;
+  --md-elevated-button-with-trailing-icon-leading-space: 24px;
+  --md-elevated-button-with-trailing-icon-trailing-space: 16px;
+  --md-elevated-button-icon-label-space: 8px;
+}
+
+md-filled-tonal-button {
+  --md-filled-tonal-button-container-color: var(--md-sys-color-secondary-container);
+  --md-filled-tonal-button-label-text-color: var(--md-sys-color-on-secondary-container);
+  --md-filled-tonal-button-hover-label-text-color: var(--md-sys-color-on-secondary-container);
+  --md-filled-tonal-button-focus-label-text-color: var(--md-sys-color-on-secondary-container);
+  --md-filled-tonal-button-pressed-label-text-color: var(--md-sys-color-on-secondary-container);
+  --md-filled-tonal-button-icon-color: var(--md-sys-color-on-secondary-container);
+  --md-filled-tonal-button-hover-icon-color: var(--md-sys-color-on-secondary-container);
+  --md-filled-tonal-button-focus-icon-color: var(--md-sys-color-on-secondary-container);
+  --md-filled-tonal-button-pressed-icon-color: var(--md-sys-color-on-secondary-container);
+  --md-filled-tonal-button-leading-space: 24px;
+  --md-filled-tonal-button-trailing-space: 24px;
+  --md-filled-tonal-button-with-leading-icon-leading-space: 16px;
+  --md-filled-tonal-button-with-leading-icon-trailing-space: 24px;
+  --md-filled-tonal-button-with-trailing-icon-leading-space: 24px;
+  --md-filled-tonal-button-with-trailing-icon-trailing-space: 16px;
+  --md-filled-tonal-button-icon-label-space: 8px;
+}
+
+/* FAB Tokens */
+md-fab {
+  --md-fab-container-color: var(--md-sys-color-primary-container);
+  --md-fab-icon-color: var(--md-sys-color-on-primary-container);
+  --md-fab-hover-icon-color: var(--md-sys-color-on-primary-container);
+  --md-fab-focus-icon-color: var(--md-sys-color-on-primary-container);
+  --md-fab-pressed-icon-color: var(--md-sys-color-on-primary-container);
+  --md-fab-label-text-color: var(--md-sys-color-on-primary-container);
+  --md-fab-hover-label-text-color: var(--md-sys-color-on-primary-container);
+  --md-fab-focus-label-text-color: var(--md-sys-color-on-primary-container);
+  --md-fab-pressed-label-text-color: var(--md-sys-color-on-primary-container);
+  --md-fab-icon-label-space: 12px;
+}
+
+md-fab[variant="primary"] {
+  --md-fab-container-color: var(--md-sys-color-primary-container);
+  --md-fab-icon-color: var(--md-sys-color-on-primary-container);
+  --md-fab-label-text-color: var(--md-sys-color-on-primary-container);
+}
+
+md-fab[variant="secondary"] {
+  --md-fab-container-color: var(--md-sys-color-secondary-container);
+  --md-fab-icon-color: var(--md-sys-color-on-secondary-container);
+  --md-fab-label-text-color: var(--md-sys-color-on-secondary-container);
+}
+
+md-fab[variant="tertiary"] {
+  --md-fab-container-color: var(--md-sys-color-tertiary-container);
+  --md-fab-icon-color: var(--md-sys-color-on-tertiary-container);
+  --md-fab-label-text-color: var(--md-sys-color-on-tertiary-container);
+}
+
+/* Icon Button Tokens */
+md-icon-button {
+  --md-icon-button-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-icon-button-hover-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-icon-button-focus-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-icon-button-pressed-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-icon-button-state-layer-color: var(--md-sys-color-on-surface-variant);
+}
+
+md-filled-icon-button {
+  --md-filled-icon-button-container-color: var(--md-sys-color-primary);
+  --md-filled-icon-button-icon-color: var(--md-sys-color-on-primary);
+  --md-filled-icon-button-hover-icon-color: var(--md-sys-color-on-primary);
+  --md-filled-icon-button-focus-icon-color: var(--md-sys-color-on-primary);
+  --md-filled-icon-button-pressed-icon-color: var(--md-sys-color-on-primary);
+  --md-filled-icon-button-toggle-selected-container-color: var(--md-sys-color-primary);
+  --md-filled-icon-button-toggle-selected-icon-color: var(--md-sys-color-on-primary);
+}
+
+md-filled-tonal-icon-button {
+  --md-filled-tonal-icon-button-container-color: var(--md-sys-color-secondary-container);
+  --md-filled-tonal-icon-button-icon-color: var(--md-sys-color-on-secondary-container);
+  --md-filled-tonal-icon-button-hover-icon-color: var(--md-sys-color-on-secondary-container);
+  --md-filled-tonal-icon-button-focus-icon-color: var(--md-sys-color-on-secondary-container);
+  --md-filled-tonal-icon-button-pressed-icon-color: var(--md-sys-color-on-secondary-container);
+  --md-filled-tonal-icon-button-toggle-selected-container-color: var(--md-sys-color-secondary-container);
+  --md-filled-tonal-icon-button-toggle-selected-icon-color: var(--md-sys-color-on-secondary-container);
+}
+
+md-outlined-icon-button {
+  --md-outlined-icon-button-outline-color: var(--md-sys-color-outline);
+  --md-outlined-icon-button-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-outlined-icon-button-hover-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-outlined-icon-button-focus-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-outlined-icon-button-pressed-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-outlined-icon-button-toggle-selected-container-color: var(--md-sys-color-inverse-surface);
+  --md-outlined-icon-button-toggle-selected-icon-color: var(--md-sys-color-inverse-on-surface);
+  --md-outlined-icon-button-toggle-selected-outline-color: transparent;
+}
+
+/* Segmented Button Tokens */
+md-segmented-button-set {
+  --md-outlined-segmented-button-outline-color: var(--md-sys-color-outline);
+}
+
+md-outlined-segmented-button {
+  --md-outlined-segmented-button-label-text-color: var(--md-sys-color-on-surface);
+  --md-outlined-segmented-button-selected-container-color: var(--md-sys-color-secondary-container);
+  --md-outlined-segmented-button-selected-label-text-color: var(--md-sys-color-on-secondary-container);
+  --md-outlined-segmented-button-icon-color: var(--md-sys-color-on-surface);
+  --md-outlined-segmented-button-selected-icon-color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Text Field Tokens */
+md-filled-text-field {
+  --md-filled-text-field-container-color: var(--md-sys-color-surface-variant);
+  --md-filled-text-field-label-text-color: var(--md-sys-color-on-surface-variant);
+  --md-filled-text-field-input-text-color: var(--md-sys-color-on-surface);
+  --md-filled-text-field-active-indicator-color: var(--md-sys-color-primary);
+  --md-filled-text-field-focus-active-indicator-color: var(--md-sys-color-primary);
+  --md-filled-text-field-hover-active-indicator-color: var(--md-sys-color-on-surface-variant);
+  --md-filled-text-field-error-active-indicator-color: var(--md-sys-color-error);
+  --md-filled-text-field-error-focus-active-indicator-color: var(--md-sys-color-error);
+  --md-filled-text-field-error-hover-active-indicator-color: var(--md-sys-color-error);
+  --md-filled-text-field-leading-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-filled-text-field-trailing-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-filled-text-field-supporting-text-color: var(--md-sys-color-on-surface-variant);
+  --md-filled-text-field-error-supporting-text-color: var(--md-sys-color-error);
+}
+
+md-outlined-text-field {
+  --md-outlined-text-field-outline-color: var(--md-sys-color-outline);
+  --md-outlined-text-field-focus-outline-color: var(--md-sys-color-primary);
+  --md-outlined-text-field-hover-outline-color: var(--md-sys-color-on-surface);
+  --md-outlined-text-field-label-text-color: var(--md-sys-color-on-surface-variant);
+  --md-outlined-text-field-input-text-color: var(--md-sys-color-on-surface);
+  --md-outlined-text-field-error-outline-color: var(--md-sys-color-error);
+  --md-outlined-text-field-error-focus-outline-color: var(--md-sys-color-error);
+  --md-outlined-text-field-error-hover-outline-color: var(--md-sys-color-error);
+  --md-outlined-text-field-leading-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-outlined-text-field-trailing-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-outlined-text-field-supporting-text-color: var(--md-sys-color-on-surface-variant);
+  --md-outlined-text-field-error-supporting-text-color: var(--md-sys-color-error);
+}
+
+/* Checkbox Tokens */
+md-checkbox {
+  --md-checkbox-outline-color: var(--md-sys-color-on-surface-variant);
+  --md-checkbox-selected-container-color: var(--md-sys-color-primary);
+  --md-checkbox-selected-icon-color: var(--md-sys-color-on-primary);
+  --md-checkbox-hover-outline-color: var(--md-sys-color-on-surface);
+  --md-checkbox-error-outline-color: var(--md-sys-color-error);
+  --md-checkbox-error-selected-container-color: var(--md-sys-color-error);
+}
+
+/* Radio Button Tokens */
+md-radio {
+  --md-radio-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-radio-selected-icon-color: var(--md-sys-color-primary);
+  --md-radio-hover-icon-color: var(--md-sys-color-on-surface);
+}
+
+/* Switch Tokens */
+md-switch {
+  --md-switch-track-color: var(--md-sys-color-surface-variant);
+  --md-switch-selected-track-color: var(--md-sys-color-primary);
+  --md-switch-handle-color: var(--md-sys-color-outline);
+  --md-switch-selected-handle-color: var(--md-sys-color-on-primary);
+  --md-switch-selected-icon-color: var(--md-sys-color-on-primary-container);
+  --md-switch-icon-color: var(--md-sys-color-surface-variant);
+  --md-switch-hover-track-color: var(--md-sys-color-on-surface);
+  --md-switch-pressed-track-color: var(--md-sys-color-on-surface);
+}
+
+/* Slider Tokens */
+md-slider {
+  --md-slider-active-track-color: var(--md-sys-color-primary);
+  --md-slider-inactive-track-color: var(--md-sys-color-surface-variant);
+  --md-slider-handle-color: var(--md-sys-color-primary);
+  --md-slider-hover-handle-color: var(--md-sys-color-primary);
+  --md-slider-focus-handle-color: var(--md-sys-color-primary);
+  --md-slider-pressed-handle-color: var(--md-sys-color-primary);
+  --md-slider-label-container-color: var(--md-sys-color-primary);
+  --md-slider-label-text-color: var(--md-sys-color-on-primary);
+  --md-slider-with-tick-marks-active-tick-color: var(--md-sys-color-on-primary);
+  --md-slider-with-tick-marks-inactive-tick-color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Chip Tokens */
+md-assist-chip {
+  --md-assist-chip-outline-color: var(--md-sys-color-outline);
+  --md-assist-chip-label-text-color: var(--md-sys-color-on-surface);
+  --md-assist-chip-icon-color: var(--md-sys-color-primary);
+  --md-assist-chip-elevated-container-color: var(--md-sys-color-surface);
+  --md-assist-chip-icon-label-space: 8px;
+  --md-assist-chip-leading-space: 16px;
+  --md-assist-chip-trailing-space: 16px;
+  --md-assist-chip-with-leading-icon-leading-space: 8px;
+}
+
+md-filter-chip {
+  --md-filter-chip-outline-color: var(--md-sys-color-outline);
+  --md-filter-chip-label-text-color: var(--md-sys-color-on-surface-variant);
+  --md-filter-chip-selected-container-color: var(--md-sys-color-secondary-container);
+  --md-filter-chip-selected-label-text-color: var(--md-sys-color-on-secondary-container);
+  --md-filter-chip-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-filter-chip-selected-icon-color: var(--md-sys-color-on-secondary-container);
+  --md-filter-chip-icon-label-space: 8px;
+  --md-filter-chip-leading-space: 16px;
+  --md-filter-chip-trailing-space: 16px;
+  --md-filter-chip-with-leading-icon-leading-space: 8px;
+}
+
+md-input-chip {
+  --md-input-chip-container-color: var(--md-sys-color-surface-variant);
+  --md-input-chip-label-text-color: var(--md-sys-color-on-surface-variant);
+  --md-input-chip-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-input-chip-outline-color: transparent;
+  --md-input-chip-icon-label-space: 8px;
+  --md-input-chip-leading-space: 16px;
+  --md-input-chip-trailing-space: 16px;
+  --md-input-chip-with-leading-icon-leading-space: 8px;
+}
+
+md-suggestion-chip {
+  --md-suggestion-chip-outline-color: var(--md-sys-color-outline);
+  --md-suggestion-chip-label-text-color: var(--md-sys-color-on-surface-variant);
+  --md-suggestion-chip-elevated-container-color: var(--md-sys-color-surface);
+  --md-suggestion-chip-icon-label-space: 8px;
+  --md-suggestion-chip-leading-space: 16px;
+  --md-suggestion-chip-trailing-space: 16px;
+  --md-suggestion-chip-with-leading-icon-leading-space: 8px;
+}
+
+/* Tab Tokens */
+md-primary-tab {
+  --md-primary-tab-label-text-color: var(--md-sys-color-on-surface-variant);
+  --md-primary-tab-active-label-text-color: var(--md-sys-color-primary);
+  --md-primary-tab-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-primary-tab-active-icon-color: var(--md-sys-color-primary);
+  --md-primary-tab-active-indicator-color: var(--md-sys-color-primary);
+}
+
+md-secondary-tab {
+  --md-secondary-tab-label-text-color: var(--md-sys-color-on-surface-variant);
+  --md-secondary-tab-active-label-text-color: var(--md-sys-color-on-surface);
+  --md-secondary-tab-active-indicator-color: var(--md-sys-color-primary);
+}
+
+/* Divider Tokens */
+md-divider {
+  --md-divider-color: var(--md-sys-color-outline-variant);
+}
+
+/* List Tokens */
+md-list {
+  --md-list-container-color: var(--md-sys-color-surface);
+}
+
+md-list-item {
+  --md-list-item-label-text-color: var(--md-sys-color-on-surface);
+  --md-list-item-supporting-text-color: var(--md-sys-color-on-surface-variant);
+  --md-list-item-trailing-supporting-text-color: var(--md-sys-color-on-surface-variant);
+  --md-list-item-leading-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-list-item-trailing-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-list-item-hover-state-layer-color: var(--md-sys-color-on-surface);
+  --md-list-item-focus-state-layer-color: var(--md-sys-color-on-surface);
+}
+
+/* Progress Indicator Tokens */
+md-linear-progress {
+  --md-linear-progress-active-indicator-color: var(--md-sys-color-primary);
+  --md-linear-progress-track-color: var(--md-sys-color-surface-variant);
+}
+
+md-circular-progress {
+  --md-circular-progress-active-indicator-color: var(--md-sys-color-primary);
+  --md-circular-progress-four-color-active-indicator-one-color: var(--md-sys-color-primary);
+  --md-circular-progress-four-color-active-indicator-two-color: var(--md-sys-color-tertiary);
+  --md-circular-progress-four-color-active-indicator-three-color: var(--md-sys-color-secondary);
+  --md-circular-progress-four-color-active-indicator-four-color: var(--md-sys-color-error);
+}
+
+/* Dialog Tokens */
+md-dialog {
+  --md-dialog-container-color: var(--md-sys-color-surface);
+  --md-dialog-headline-color: var(--md-sys-color-on-surface);
+  --md-dialog-supporting-text-color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Menu Tokens */
+md-menu {
+  --md-menu-container-color: var(--md-sys-color-surface);
+}
+
+md-menu-item {
+  --md-menu-item-label-text-color: var(--md-sys-color-on-surface);
+  --md-menu-item-supporting-text-color: var(--md-sys-color-on-surface-variant);
+  --md-menu-item-trailing-supporting-text-color: var(--md-sys-color-on-surface-variant);
+  --md-menu-item-leading-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-menu-item-hover-state-layer-color: var(--md-sys-color-on-surface);
+  --md-menu-item-focus-state-layer-color: var(--md-sys-color-on-surface);
+}
+
+/* Select Tokens */
+md-filled-select {
+  --md-filled-select-text-field-container-color: var(--md-sys-color-surface-variant);
+  --md-filled-select-text-field-label-text-color: var(--md-sys-color-on-surface-variant);
+  --md-filled-select-text-field-input-text-color: var(--md-sys-color-on-surface);
+  --md-filled-select-text-field-active-indicator-color: var(--md-sys-color-primary);
+  --md-filled-select-text-field-focus-active-indicator-color: var(--md-sys-color-primary);
+}
+
+md-outlined-select {
+  --md-outlined-select-text-field-outline-color: var(--md-sys-color-outline);
+  --md-outlined-select-text-field-focus-outline-color: var(--md-sys-color-primary);
+  --md-outlined-select-text-field-label-text-color: var(--md-sys-color-on-surface-variant);
+  --md-outlined-select-text-field-input-text-color: var(--md-sys-color-on-surface);
+}
+
+md-select-option {
+  --md-menu-item-label-text-color: var(--md-sys-color-on-surface);
+  --md-menu-item-selected-container-color: var(--md-sys-color-secondary-container);
+  --md-menu-item-selected-label-text-color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Button with Icon Slot - Ensure proper rendering */
+md-filled-button md-icon[slot="icon"],
+md-outlined-button md-icon[slot="icon"],
+md-text-button md-icon[slot="icon"],
+md-elevated-button md-icon[slot="icon"],
+md-filled-tonal-button md-icon[slot="icon"] {
+  font-size: 18px;
+}
+
+/* Ensure icons in FABs render properly */
+md-fab md-icon[slot="icon"] {
+  font-size: 24px;
+}
+
+/* Ensure icon buttons have proper sizing */
+md-icon-button md-icon,
+md-filled-icon-button md-icon,
+md-filled-tonal-icon-button md-icon,
+md-outlined-icon-button md-icon {
+  font-size: 24px;
+}
+
+
 
 /* App Container - Split Pane Layout */
 .app-container {

@@ -6,13 +6,19 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:visual": "node scripts/visual-test.js",
+    "test:visual:button": "node scripts/visual-test.js --selector 'md-filled-button:first-of-type'",
+    "screenshot": "node scripts/capture-screenshot.js",
+    "screenshot:analyze": "node scripts/visual-test.js",
+    "chrome:debug": "./scripts/launch-chrome-debug.sh"
   },
   "dependencies": {
-    "@material/web": "^2.0.0",
+    "@material/web": "^2.4.1",
     "hsluv": "^1.0.1"
   },
   "devDependencies": {
+    "chrome-remote-interface": "^0.33.3",
     "vite": "^5.0.0"
   }
 }
